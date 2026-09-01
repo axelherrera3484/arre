@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">LUA</title>
+  <desc id="desc">Símbolo lunar minimalista de LUA</desc>
+  <defs>
+    <linearGradient id="luaGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2d9a3"/>
+      <stop offset="1" stop-color="#b88d4c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="55" fill="#151313"/>
+  <path d="M72 20c-16 8-26 22-26 40 0 20 13 35 33 40-7 4-15 6-23 6-29 0-52-23-52-52S27 2 56 2c7 0 12 1 18 3-11 4-20 8-28 15 9-3 18-3 26 0z"
+        fill="url(#luaGold)" transform="translate(12 0)"/>
+  <circle cx="89" cy="28" r="3" fill="#f2d9a3"/>
+  <circle cx="98" cy="43" r="2" fill="#f2d9a3"/>
+</svg>
