@@ -1,0 +1,130 @@
+{% extends 'layout.html' %}
+{% block title %}arre{% endblock %}
+{% block content %}
+
+<main>
+    <section id="coleccion" class="section-padding">
+      <div class="container">
+        <div class="section-heading text-center mx-auto">
+          <span class="eyebrow dark">COLECCIÓN ARRE</span>
+          <h2>Elegancia que habla de ti</h2>
+          <p>
+            Una selección de piezas versátiles con carácter, pensadas para
+            complementar diferentes estilos.
+          </p>
+        </div>
+
+        <div class="row g-4 mt-2">
+          <div class="col-md-4">
+            <article class="jewel-card">
+              <div class="card-image-wrap">
+                <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85"
+                     alt="Collares y joyería fina" loading="lazy">
+                <span class="card-tag">Dama</span>
+              </div>
+              <div class="card-body-custom">
+                <h3>Brillo Lunar</h3>
+                <p>Collares delicados y piezas sutiles para elevar cualquier look.</p>
+                <a href="#contacto" class="text-link">Descubrir <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="jewel-card">
+              <div class="card-image-wrap">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
+                     alt="Anillos de joyería" loading="lazy">
+                <span class="card-tag">Unisex</span>
+              </div>
+              <div class="card-body-custom">
+                <h3>Órbita</h3>
+                <p>Anillos contemporáneos que combinan minimalismo, fuerza y personalidad.</p>
+                <a href="#contacto" class="text-link">Descubrir <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="jewel-card">
+              <div class="card-image-wrap">
+                <img src="https://images.unsplash.com/photo-1627293509201-cd1b4b8d9f3f?auto=format&fit=crop&w=900&q=85"
+                     alt="Accesorios para caballero" loading="lazy">
+                <span class="card-tag">Caballero</span>
+              </div>
+              <div class="card-body-custom">
+                <h3>Constelación</h3>
+                <p>Accesorios con presencia para quienes prefieren un estilo elegante y atemporal.</p>
+                <a href="#contacto" class="text-link">Descubrir <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section">
+      <div class="container">
+        <div class="editorial-card">
+          <div class="row g-0 align-items-stretch">
+            <div class="col-lg-6 editorial-copy">
+              <span class="eyebrow dark">DISEÑADO PARA DURAR</span>
+              <h2>Detalles que se convierten en recuerdos.</h2>
+              <p>
+                En ARRE creemos que una joya no es solo un accesorio:
+                es una forma de expresar quién eres.
+              </p>
+              <a href="#nosotros" class="btn btn-dark-lua">Conoce ARRE</a>
+            </div>
+            <div class="col-lg-6">
+              <img class="editorial-image"
+                   src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1200&q=85"
+                   alt="Joyería elegante" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="section-padding about-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5">
+            <span class="eyebrow dark">SOBRE ARRE</span>
+            <h2>Minimalismo, carácter y luz.</h2>
+          </div>
+          <div class="col-lg-7">
+            <p class="about-lead">
+              ARRE nace para reunir joyería para dama y caballero en una experiencia
+              moderna, sencilla y cercana.
+            </p>
+            <div class="row g-3 mt-2">
+              <div class="col-sm-4">
+                <div class="feature-box"><i class="bi bi-gem"></i><strong>Diseño</strong><span>Piezas con identidad.</span></div>
+              </div>
+              <div class="col-sm-4">
+                <div class="feature-box"><i class="bi bi-stars"></i><strong>Calidad</strong><span>Detalles cuidados.</span></div>
+              </div>
+              <div class="col-sm-4">
+                <div class="feature-box"><i class="bi bi-heart"></i><strong>Estilo</strong><span>Para cada historia.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+      <div class="container text-center">
+        <span class="eyebrow">ÚNETE A ARRE</span>
+        <h2>Haz que cada momento tenga su propio brillo.</h2>
+        <p>Regístrate para conocer novedades, colecciones y beneficios exclusivos.</p>
+        <button class="btn btn-lua btn-lg" data-bs-toggle="modal" data-bs-target="#registerModal">
+          Crear mi cuenta
+        </button>
+      </div>
+    </section>
+  </main>
+
+{% endblock %}
+

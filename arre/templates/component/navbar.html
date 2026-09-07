@@ -1,0 +1,33 @@
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top lua-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="Logotipo ARRE" class="lua-logo">
+        <span class="brand-name">ARRE</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navbarARRE" aria-controls="navbarARRE"
+              aria-expanded="false" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarARRE">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#coleccion">Colección</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item ms-lg-2">
+            <button class="btn btn-outline-light btn-sm px-3" data-bs-toggle="modal" data-bs-target="#loginModal">
+              Iniciar sesión
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-lua btn-sm px-3" data-bs-toggle="modal" data-bs-target="#registerModal">
+              Registrarme
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
