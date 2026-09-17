@@ -11,3 +11,4 @@ class Config:
         config = {
             'development': DevelopmentConfig
         }
+        
