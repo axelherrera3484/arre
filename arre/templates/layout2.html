@@ -279,11 +279,21 @@
         </div>
         <div class="modal-body">
           <form id="loginForm">
+          
+          {% while messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-danger" role="alert">
+              {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwhile %}
             <div class="mb-3">
               <label for="loginEmail" class="form-label">Correo electrónico</label>
               <div class="input-icon-field">
                 <i class="fa-regular fa-envelope"></i>
-                <input type="email" class="form-control" id="loginEmail" placeholder="tu@email.com" required>
+                <input type="email" name="correo" class="form-control" id="loginEmail" placeholder="tu@email.com" required>
               </div>
             </div>
             <div class="mb-3">
@@ -308,7 +318,7 @@
         </div>
         <div class="modal-footer justify-content-center">
           <span>¿Aún no tienes cuenta?</span>
-          <button type="button" class="btn btn-link p-0 text-link" data-bs-target="#registerModal" data-bs-toggle="modal">Regístrate</button>
+          <button type="submit" class="btn btn-link p-0 text-link" data-bs-target="#registerModal" data-bs-toggle="modal">Regístrate</button>
         </div>
       </div>
     </div>

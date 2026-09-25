@@ -31,3 +31,8 @@
       </div>
     </div>
   </nav>
+ {% if current_user.is_authenticated and current_user.perfil == 'A' %}
+  {% include 'component/navbar_admin.html' %}
+  {else %}
+  {% include 'component/navbar.html' %}
+  {% endif %}
