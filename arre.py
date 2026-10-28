@@ -1,0 +1,2 @@
+
+@arreApp.route('admid.html')
