@@ -55,4 +55,20 @@ def signin():
 
 if __name__ == "__main__":
     arreApp.run(port=5000)
- 
+
+ @arreApp.route('/sUsuario', methods=['GET', 'POST'])
+@login_required
+def sUsuario():
+    if current_user.is_authenticated:
+        if request.method == 'POST':
+            nombre = request.form['nombre']
+            correo = request.form['correo']
+            clave = request.form['clave']
+            claveCifrada = generate_password_hash(clave)
+            regUsuario = db.connection.cursor()
+        regUsuario.execute("INSERT INTO usuarios (nombre, correo, clave) VALUES (%s, %s, %s)", (nombre, correo, claveCifrada))
+        db.connection.commit()
+        regUsuario.close()
+        flash('Usuario registrado exitosamente')
+        return redirect(url_for('home'))
+    return render_template('sUsuario.html')
