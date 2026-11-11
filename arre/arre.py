@@ -56,7 +56,7 @@ def signin():
 if __name__ == "__main__":
     arreApp.run(port=5000)
 
- @arreApp.route('/sUsuario', methods=['GET', 'POST'])
+@arreApp.route('/sUsuario', methods=['GET', 'POST'])
 @login_required
 def sUsuario():
     if current_user.is_authenticated:
@@ -72,3 +72,66 @@ def sUsuario():
         flash('Usuario registrado exitosamente')
         return redirect(url_for('home'))
     return render_template('sUsuario.html')
+
+ @arreApp.route('/sUsuario/<int:id>', methods=['GET', 'POST'])
+@login_required
+def sUsuario(id):
+    if current_user.perfil == 'A':
+        nombre = request.form['nombre']
+        correo = request.form['correo']
+        perfil = request.form['perfil']
+        acUsuario = db.connection.cursor()
+        acUsuario.execute("UPDATE usuarios SET nombre=%s, correo=%s, perfil=%s WHERE id=%s", (nombre, correo, perfil, id))
+        db.connection.commit()
+        acUsuario.close()
+        flash('Usuario actualizado exitosamente')
+        return redirect(url_for('home'))
+    return render_template('sUsuario.html')
+    else:
+        render_template('home.html')
+
+
+@arreApp.route('/iUsuario/<int:id>', methods=['GET', 'POST'])
+@login_required
+def iUsuario(id):
+    if current_user.perfil == 'A':
+        nombre = request.form['nombre']
+        correo = request.form['correo']
+        perfil = request.form['perfil']
+        clave = request.form['clave']
+        claveCifrada = generate_password_hash(clave)
+        regUsuario = db.connection.cursor()
+        regUsuario.execute("INSERT INTO usuarios (nombre, correo, perfil, clave) VALUES (%s, %s, %s, %s)", (nombre, correo, perfil, claveCifrada))
+        db.connection.commit()
+        flash('Usuario insertado exitosamente')
+        regUsuario.close()
+        return redirect(url_for('home'))
+    else:
+        render_template('home.html')
+
+
+
+
+@arreApp.route('/iUsuario/<int:id>', methods=['GET', 'POST'])
+@login_required
+def iUsuario(id):
+    if current_user.perfil == 'A':
+        deUsuario = db.connection.cursor()
+        deUsuario.execute("DELETE FROM usuarios WHERE id=%s", (id,))
+        db.connection.commit()
+        deUsuario.close()
+        flash('Usuario eliminado exitosamente')
+        else:
+            render_template('home.html')
+
+
+
+
+
+
+
+
+
+
+
+
