@@ -1,0 +1,77 @@
+{% extends 'layout.html' %}
+{% block title %}ARRE | Panel de Administración{% endblock %}
+{% block content %}
+
+<section class="page-wrapper">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5">
+      <div>
+        <span class="eyebrow dark">ADMINISTRACIÓN</span>
+        <h2 class="mt-1">Panel de Control ARRE</h2>
+      </div>
+      <div class="d-flex gap-2 mt-3 mt-md-0">
+        <a href="{{ url_for('sProducto') }}" class="btn btn-dark-lua"><i class="fa-solid fa-gem me-2"></i>Gestionar Joyas</a>
+        <a href="{{ url_for('sUsuario') }}" class="btn btn-lua"><i class="fa-solid fa-users me-2"></i>Usuarios</a>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="stat-card-arre">
+          <span class="eyebrow dark">CATÁLOGO</span>
+          <h3 class="display-5 fw-bold my-2">{{ total_productos }}</h3>
+          <p class="text-muted mb-0">Piezas de joyería registradas</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card-arre">
+          <span class="eyebrow dark">COMUNIDAD</span>
+          <h3 class="display-5 fw-bold my-2">{{ total_usuarios }}</h3>
+          <p class="text-muted mb-0">Clientes y administradores</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card-arre">
+          <span class="eyebrow dark">OPERACIONES</span>
+          <h3 class="display-5 fw-bold my-2">{{ total_compras }}</h3>
+          <p class="text-muted mb-0">Pedidos completados</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4>Piezas Recientes en Inventario</h4>
+      <div class="d-flex gap-3">
+        <a href="{{ url_for('pdfProductos') }}" class="text-link"><i class="fa-solid fa-file-pdf me-1"></i>Descargar PDF Joyería</a>
+        <a href="{{ url_for('pdfUsuarios') }}" class="text-link"><i class="fa-solid fa-file-pdf me-1"></i>Descargar PDF Usuarios</a>
+      </div>
+    </div>
+
+    <div class="table-responsive table-arre">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Pieza</th>
+            <th>Colección</th>
+            <th>Precio</th>
+            <th>Existencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in productos %}
+          <tr>
+            <td>#{{ p[0] }}</td>
+            <td class="fw-semibold">{{ p[1] }}</td>
+            <td><span class="badge bg-dark">{{ p[2] }}</span></td>
+            <td>${{ "{:,.2f}".format(p[3]) }}</td>
+            <td>{{ p[4]|int }} piezas</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

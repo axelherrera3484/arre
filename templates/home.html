@@ -1,0 +1,181 @@
+{% extends 'layout.html' %}
+{% block title %}ARRE | Joyería para dama y caballero{% endblock %}
+{% block content %}
+
+<header id="inicio" class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="container position-relative z-1">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-7">
+        <span class="eyebrow">JOYERÍA CONTEMPORÁNEA</span>
+        <h1 class="display-2 fw-bold">Tu esencia,<br><span>tu brillo.</span></h1>
+        <p class="lead hero-text">
+          Diseños para dama y caballero creados para acompañar cada historia,
+          desde lo cotidiano hasta los momentos que nunca se olvidan.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#coleccion" class="btn btn-lua btn-lg">Explorar colección <i class="fa-solid fa-arrow-right"></i></a>
+          {% if current_user.is_authenticated %}
+            <a href="{{ url_for('user_home') }}" class="btn btn-ghost btn-lg">Ir al catálogo</a>
+          {% else %}
+            <button type="button" class="btn btn-ghost btn-lg" data-bs-toggle="modal" data-bs-target="#signinModal">
+              Iniciar sesión
+            </button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#coleccion" class="scroll-indicator" aria-label="Ir a colección">
+    <i class="fa-solid fa-chevron-down"></i>
+  </a>
+</header>
+
+<main>
+  <section id="coleccion" class="section-padding">
+    <div class="container">
+      <div class="section-heading text-center mx-auto mb-5">
+        <span class="eyebrow dark">COLECCIÓN ARRE</span>
+        <h2>Elegancia que habla de ti</h2>
+        <p>
+          Una selección de piezas versátiles con carácter, pensadas para
+          complementar diferentes estilos.
+        </p>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for p in producto %}
+        <div class="col">
+          <div class="card jewel-card h-100">
+            <img src="/static/img/{{ p[6] }}" class="card-img-top" alt="{{ p[1] }}" style="height: 300px; object-fit: cover;">
+            <div class="card-body">
+              <span class="badge bg-dark mb-2">{{ p[2] }}</span>
+              <h5 class="card-title">{{ p[1] }}</h5>
+              <p class="card-text text-muted small">{{ p[5] }}</p>
+              <p class="card-text fw-bold mb-1">$ {{ p[3] }}</p>
+              <p class="card-text small text-muted mb-0">STOCK {{ p[4]|int }}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="section-padding about-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="eyebrow dark">SOBRE ARRE</span>
+          <h2>Minimalismo, carácter y luz.</h2>
+        </div>
+        <div class="col-lg-7">
+          <p class="about-lead">
+            ARRE nace para reunir joyería para dama y caballero en una experiencia
+            moderna, sencilla y cercana.
+          </p>
+          <div class="row g-3 mt-2">
+            <div class="col-sm-4">
+              <div class="feature-box"><i class="fa-solid fa-gem"></i><strong>Diseño</strong><span>Piezas con identidad.</span></div>
+            </div>
+            <div class="col-sm-4">
+              <div class="feature-box"><i class="fa-regular fa-star"></i><strong>Calidad</strong><span>Detalles cuidados.</span></div>
+            </div>
+            <div class="col-sm-4">
+              <div class="feature-box"><i class="fa-regular fa-heart"></i><strong>Estilo</strong><span>Para cada historia.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal fade" id="signinModal" tabindex="-1" aria-labelledby="signinModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content lua-modal">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow dark">BIENVENIDO DE VUELTA</span>
+          <h2 class="modal-title" id="signinModalLabel">Iniciar sesión</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <form action="{{ url_for('signin') }}" method="POST">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Correo electrónico</label>
+            <div class="input-icon-field">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" name="correo" class="form-control" id="loginEmail" placeholder="tu@email.com" required>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label for="loginPassword" class="form-label">Contraseña</label>
+            <div class="password-field">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" name="clave" class="form-control" id="loginPassword" minlength="6" placeholder="Mínimo 6 caracteres" required>
+              <button type="button" class="password-toggle" data-target="loginPassword" aria-label="Mostrar contraseña">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button class="btn btn-dark-lua w-100 py-2" type="submit">Entrar a mi cuenta</button>
+        </form>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <span>¿Aún no tienes cuenta?</span>
+        <button type="button" class="btn btn-link p-0 text-link ms-1" data-bs-target="#signupModal" data-bs-toggle="modal">Regístrate</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content lua-modal">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow dark">FORMA PARTE DE ARRE</span>
+          <h2 class="modal-title" id="signupModalLabel">Crear cuenta</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <form action="{{ url_for('signup') }}" method="POST">
+          <div class="mb-3">
+            <label for="registerName" class="form-label">Nombre completo</label>
+            <div class="input-icon-field">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" name="nombre" class="form-control" id="registerName" placeholder="Tu nombre" minlength="3" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">Correo electrónico</label>
+            <div class="input-icon-field">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" name="correo" class="form-control" id="registerEmail" placeholder="tu@email.com" required>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label for="registerPassword" class="form-label">Contraseña</label>
+            <div class="password-field">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" name="clave" class="form-control" id="registerPassword" minlength="6" placeholder="Mínimo 6 caracteres" required>
+              <button type="button" class="password-toggle" data-target="registerPassword" aria-label="Mostrar contraseña">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button class="btn btn-lua w-100 py-2" type="submit">Crear mi cuenta</button>
+        </form>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <span>¿Ya tienes una cuenta?</span>
+        <button type="button" class="btn btn-link p-0 text-link ms-1" data-bs-target="#signinModal" data-bs-toggle="modal">Inicia sesión</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

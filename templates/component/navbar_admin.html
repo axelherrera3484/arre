@@ -1,0 +1,86 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top lua-navbar">
+  <div class="container">
+    <button class="menu-toggle-btn" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#leftMenu" aria-controls="leftMenu" aria-label="Abrir menú lateral">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('admin_home') }}">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logotipo ARRE" class="lua-logo" onerror="this.style.display='none'">
+      <span class="brand-name">ARRE</span>
+      <span class="badge bg-warning text-dark ms-1">Admin</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarARRE" aria-controls="navbarARRE"
+            aria-expanded="false" aria-label="Abrir navegación">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarARRE">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_home') }}">Panel</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('sProducto') }}">Joyería</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('sUsuario') }}">Usuarios</a></li>
+        <li class="nav-item ms-lg-2">
+          <span class="text-light small me-2"><i class="fa-solid fa-user-shield text-warning me-1"></i>{{ current_user.nombre }}</span>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url_for('signout') }}" class="btn btn-outline-light btn-sm px-3">
+            <i class="fa-solid fa-right-from-bracket me-1"></i>Salir
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-start lua-offcanvas" tabindex="-1" id="leftMenu" aria-labelledby="leftMenuLabel">
+  <div class="offcanvas-card">
+    <div class="offcanvas-header-custom">
+      <div class="d-flex align-items-center gap-2">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" class="lua-logo" onerror="this.style.display='none'">
+        <span class="brand-name" id="leftMenuLabel">ARRE</span>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+
+    <p class="offcanvas-tagline">Panel de Administración de Joyería.</p>
+
+    <nav class="offcanvas-nav">
+      <a class="menu-link" href="{{ url_for('admin_home') }}">
+        <i class="fa-solid fa-chart-line"></i><span>Resumen General</span>
+      </a>
+      <a class="menu-link" href="{{ url_for('sProducto') }}">
+        <i class="fa-solid fa-gem"></i><span>Gestión de Joyería</span>
+      </a>
+      <a class="menu-link" href="{{ url_for('sUsuario') }}">
+        <i class="fa-solid fa-users"></i><span>Gestión de Usuarios</span>
+      </a>
+      <a class="menu-link" href="{{ url_for('pdfProductos') }}">
+        <i class="fa-solid fa-file-pdf"></i><span>PDF Inventario Joyería</span>
+      </a>
+      <a class="menu-link" href="{{ url_for('pdfUsuarios') }}">
+        <i class="fa-solid fa-file-lines"></i><span>PDF Usuarios</span>
+      </a>
+      <a class="menu-link" href="{{ url_for('home') }}">
+        <i class="fa-solid fa-store"></i><span>Ver Tienda Pública</span>
+      </a>
+    </nav>
+
+    <div class="offcanvas-divider"></div>
+
+    <div class="offcanvas-account">
+      <span class="offcanvas-account-label">SESIÓN ACTIVA</span>
+      <p class="small text-white-50 mb-2">{{ current_user.nombre }} ({{ current_user.correo }})</p>
+      <a href="{{ url_for('signout') }}" class="btn btn-lua w-100">
+        <i class="fa-solid fa-right-from-bracket me-2"></i>Cerrar sesión
+      </a>
+    </div>
+
+    <div class="offcanvas-footer">
+      <span>ARRE Admin</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</div>

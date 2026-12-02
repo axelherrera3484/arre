@@ -1,0 +1,189 @@
+{% extends 'layout.html' %}
+{% block title %}ARRE | Gestión de Joyería{% endblock %}
+{% block content %}
+
+<section class="page-wrapper">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+      <div>
+        <span class="eyebrow dark">INVENTARIO</span>
+        <h2 class="mt-1">Catálogo de Joyería</h2>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-3 mt-md-0">
+        <a href="{{ url_for('pdfProductos') }}" class="btn btn-lua">
+          <i class="fa-solid fa-file-pdf me-2"></i>PDF Joyería
+        </a>
+        <button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#csvModal">
+          <i class="fa-solid fa-file-csv me-2"></i>Importar CSV
+        </button>
+        <button class="btn btn-dark-lua" data-bs-toggle="modal" data-bs-target="#addProductoModal">
+          <i class="fa-solid fa-plus me-2"></i>Nueva Joya
+        </button>
+      </div>
+    </div>
+
+    <div class="table-responsive table-arre">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Colección</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Descripción</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in productos %}
+          <tr>
+            <td>{{ p[0] }}</td>
+            <td>
+              <img src="/static/img/{{ p[6] }}" alt="{{ p[1] }}" style="width: 48px; height: 48px; object-fit: cover; border-radius: 3px;">
+            </td>
+            <td class="fw-semibold">{{ p[1] }}</td>
+            <td><span class="badge bg-dark">{{ p[2] }}</span></td>
+            <td>${{ "{:,.2f}".format(p[3]) }}</td>
+            <td>{{ p[4]|int }}</td>
+            <td class="small text-muted">{{ p[5] }}</td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#editProductoModal{{ p[0] }}">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <a href="{{ url_for('dProducto', idproducto=p[0]) }}" class="btn btn-sm btn-outline-danger"
+                 onclick="return confirm('¿Eliminar esta pieza del catálogo?')">
+                <i class="fa-solid fa-trash"></i>
+              </a>
+            </td>
+          </tr>
+
+          <div class="modal fade" id="editProductoModal{{ p[0] }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content lua-modal">
+                <div class="modal-header">
+                  <div>
+                    <span class="eyebrow dark">EDITAR PIEZA</span>
+                    <h2 class="modal-title fs-3">{{ p[1] }}</h2>
+                  </div>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <form action="{{ url_for('uProducto', idproducto=p[0]) }}" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                      <label class="form-label">Nombre de la joya</label>
+                      <input type="text" name="nombre" class="form-control" value="{{ p[1] }}" required>
+                    </div>
+                    <div class="row g-3 mb-3">
+                      <div class="col-md-4">
+                        <label class="form-label">Colección</label>
+                        <select name="tipo" class="form-select" required>
+                          <option value="Dama" {% if p[2] == 'Dama' %}selected{% endif %}>Dama</option>
+                          <option value="Caballero" {% if p[2] == 'Caballero' %}selected{% endif %}>Caballero</option>
+                          <option value="Unisex" {% if p[2] == 'Unisex' %}selected{% endif %}>Unisex</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label">Precio</label>
+                        <input type="number" step="0.01" name="precio" class="form-control" value="{{ p[3] }}" required>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label">Stock</label>
+                        <input type="number" name="stock" class="form-control" value="{{ p[4]|int }}" required>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Descripción</label>
+                      <textarea name="descripcion" class="form-control" rows="2" maxlength="150" required>{{ p[5] }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Cambiar fotografía (opcional)</label>
+                      <input type="file" name="imagen" class="form-control" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn btn-dark-lua w-100">Guardar Cambios</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="modal fade" id="addProductoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content lua-modal">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow dark">NUEVA PIEZA</span>
+          <h2 class="modal-title fs-3">Agregar Joya</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form action="{{ url_for('iProducto') }}" method="POST" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Nombre de la joya</label>
+            <input type="text" name="nombre" class="form-control" placeholder="Ej. Collar Brillo Lunar" required>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label">Colección</label>
+              <select name="tipo" class="form-select" required>
+                <option value="Dama">Dama</option>
+                <option value="Caballero">Caballero</option>
+                <option value="Unisex">Unisex</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Precio</label>
+              <input type="number" step="0.01" name="precio" class="form-control" placeholder="0.00" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Stock</label>
+              <input type="number" name="stock" class="form-control" placeholder="10" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea name="descripcion" class="form-control" rows="2" maxlength="150" placeholder="Materiales y detalles..." required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Fotografía</label>
+            <input type="file" name="imagen" class="form-control" accept="image/*" required>
+          </div>
+          <button type="submit" class="btn btn-dark-lua w-100">Registrar Joya</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="csvModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content lua-modal">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow dark">CARGA MASIVA</span>
+          <h2 class="modal-title fs-3">Importar desde CSV</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form action="{{ url_for('cargarCSV') }}" method="POST" enctype="multipart/form-data">
+          <p class="small text-muted">El archivo debe contener las columnas: <code>nombre,tipo,precio,stock,descripcion,imagen</code>.</p>
+          <div class="mb-3">
+            <input type="file" name="archivo_csv" class="form-control" accept=".csv" required>
+          </div>
+          <button type="submit" class="btn btn-lua w-100">Subir e Importar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top lua-navbar">
+  <div class="container">
+    <button class="menu-toggle-btn" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#leftMenu" aria-controls="leftMenu" aria-label="Abrir menú lateral">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logotipo ARRE" class="lua-logo" onerror="this.style.display='none'">
+      <span class="brand-name">ARRE</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarARRE" aria-controls="navbarARRE"
+            aria-expanded="false" aria-label="Abrir navegación">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarARRE">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#coleccion">Colección</a></li>
+        <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+        <li class="nav-item ms-lg-2">
+          <button type="button" class="btn btn-outline-light btn-sm px-3" data-bs-toggle="modal" data-bs-target="#signinModal">
+            <i class="fa-regular fa-user me-1"></i> Iniciar sesión
+          </button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="btn btn-lua btn-sm px-3" data-bs-toggle="modal" data-bs-target="#signupModal">
+            Registrarme
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-start lua-offcanvas" tabindex="-1" id="leftMenu" aria-labelledby="leftMenuLabel">
+  <div class="offcanvas-card">
+    <div class="offcanvas-header-custom">
+      <div class="d-flex align-items-center gap-2">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" class="lua-logo" onerror="this.style.display='none'">
+        <span class="brand-name" id="leftMenuLabel">ARRE</span>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+
+    <p class="offcanvas-tagline">Joyería contemporánea para dama y caballero.</p>
+
+    <nav class="offcanvas-nav">
+      <a class="menu-link" href="#inicio" data-bs-dismiss="offcanvas">
+        <i class="fa-solid fa-house"></i><span>Inicio</span>
+      </a>
+      <a class="menu-link" href="#coleccion" data-bs-dismiss="offcanvas">
+        <i class="fa-solid fa-gem"></i><span>Colección</span>
+      </a>
+      <a class="menu-link" href="#nosotros" data-bs-dismiss="offcanvas">
+        <i class="fa-solid fa-circle-info"></i><span>Nosotros</span>
+      </a>
+    </nav>
+
+    <div class="offcanvas-divider"></div>
+
+    <div class="offcanvas-account">
+      <span class="offcanvas-account-label">MI CUENTA</span>
+      <button type="button" class="btn btn-ghost w-100" data-bs-dismiss="offcanvas" data-bs-toggle="modal" data-bs-target="#signinModal">
+        <i class="fa-regular fa-user me-2"></i>Iniciar sesión
+      </button>
+      <button type="button" class="btn btn-lua w-100" data-bs-dismiss="offcanvas" data-bs-toggle="modal" data-bs-target="#signupModal">
+        Crear cuenta
+      </button>
+    </div>
+
+    <div class="offcanvas-footer">
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+      <span>ARRE © 2026</span>
+    </div>
+  </div>
+</div>

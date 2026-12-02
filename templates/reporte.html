@@ -1,0 +1,50 @@
+{% extends 'layout.html' %}
+{% block title %}ARRE | Reporte de Compras{% endblock %}
+{% block content %}
+
+<section class="page-wrapper">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+      <div>
+        <span class="eyebrow dark">HISTORIAL</span>
+        <h2 class="mt-1">{% if current_user.perfil == 'A' %}Reporte General de Ventas{% else %}Mis Compras en ARRE{% endif %}</h2>
+      </div>
+      <a href="{{ url_for('descargarPDF') }}" class="btn btn-lua mt-3 mt-md-0">
+        <i class="fa-solid fa-file-pdf me-2"></i>Descargar PDF
+      </a>
+    </div>
+
+    <div class="table-responsive table-arre">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Folio</th>
+            <th>Cliente</th>
+            <th>Fecha y Hora</th>
+            <th>Método de Pago</th>
+            <th class="text-end">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if compras %}
+            {% for c in compras %}
+            <tr>
+              <td class="fw-bold">#{{ c[0] }}</td>
+              <td>{{ c[1] }}</td>
+              <td>{{ c[2] }}</td>
+              <td>{{ c[4] }}</td>
+              <td class="text-end fw-bold">${{ "{:,.2f}".format(c[3]) }} MXN</td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5" class="text-center py-4 text-muted">No hay operaciones registradas todavía.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
